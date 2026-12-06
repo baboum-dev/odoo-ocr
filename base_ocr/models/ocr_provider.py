@@ -109,7 +109,7 @@ class OCRProvider(models.Model):
                     # Get the standard code (value) and then map it to target provider
                     standard_code = mappings[language]
                     # Find the key in target provider mapping that has this standard code as value
-                    for target_code, std_code in self.LANGUAGE_MAPPINGS[target_provider].items():
+                    for target_code, std_code in self.LANGUAGE_MAPPINGS[self.provider_type].items():
                         if std_code == standard_code:
                             return target_code
                             
